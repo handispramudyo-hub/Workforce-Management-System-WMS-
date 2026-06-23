@@ -89,12 +89,14 @@ class User extends Authenticatable
 
     public function hasCheckedInToday(): bool
     {
-        return $this->today_attendance && $this->today_attendance->check_in !== null;
+        $att = $this->today_attendance();
+        return $att && $att->check_in !== null;
     }
 
     public function hasCheckedOutToday(): bool
     {
-        return $this->today_attendance && $this->today_attendance->check_out !== null;
+        $att = $this->today_attendance();
+        return $att && $att->check_out !== null;
     }
 
     public function getMonthlyLateMinutesAttribute()

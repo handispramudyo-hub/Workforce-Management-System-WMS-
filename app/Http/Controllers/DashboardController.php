@@ -92,7 +92,7 @@ class DashboardController extends Controller
     private function karyawanDashboard($user, $today)
     {
         $todayShift = $user->today_shift;
-        $todayAttendance = $user->today_attendance;
+        $todayAttendance = $user->today_attendance();
         $sisaCuti = $user->leave_balance;
         $skorKinerja = $user->performance_score;
 
