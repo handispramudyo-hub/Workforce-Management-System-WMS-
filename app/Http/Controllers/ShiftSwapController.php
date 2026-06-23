@@ -111,9 +111,23 @@ class ShiftSwapController extends Controller
         $requesterShift = $swap->requesterShift;
         $targetShift = $swap->targetShift;
 
-        $tempUserId = $requesterShift->user_id;
-        $requesterShift->update(['user_id' => $targetShift->user_id]);
-        $targetShift->update(['user_id' => $tempUserId]);
+        $tempDate = $requesterShift->date;
+        $tempStart = $requesterShift->start_time;
+        $tempEnd = $requesterShift->end_time;
+        $tempType = $requesterShift->shift_type;
+
+        $requesterShift->update([
+            'date' => $targetShift->date,
+            'start_time' => $targetShift->start_time,
+            'end_time' => $targetShift->end_time,
+            'shift_type' => $targetShift->shift_type,
+        ]);
+        $targetShift->update([
+            'date' => $tempDate,
+            'start_time' => $tempStart,
+            'end_time' => $tempEnd,
+            'shift_type' => $tempType,
+        ]);
 
         $swap->update([
             'status' => 'approved',
