@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attendance;
+use App\Models\AttendanceSession;
 use App\Models\Shift;
 use App\Models\User;
 use App\Models\Branch;
@@ -76,6 +77,19 @@ class AttendanceController extends Controller
             return back()->with('error', 'Anda sudah melakukan check-in hari ini.');
         }
 
+        $session = AttendanceSession::where('date', today())
+            ->where(fn($q) => $q->where('branch_id', $user->branch_id)->orWhereNull('branch_id'))
+            ->active()
+            ->first();
+
+        if (!$session) {
+            return back()->with('error', 'Sesi absensi belum dibuka oleh HRD.');
+        }
+
+        if (!$session->isCheckInOpen()) {
+            return back()->with('error', 'Waktu check-in telah berakhir (jadwal: ' . substr($session->check_in_start, 0, 5) . ' - ' . substr($session->check_in_end, 0, 5) . ').');
+        }
+
         $latitude = $request->input('latitude');
         $longitude = $request->input('longitude');
         $distance = null;
@@ -126,6 +140,19 @@ class AttendanceController extends Controller
     public function checkOut(Request $request)
     {
         $user = Auth::user();
+
+        $session = AttendanceSession::where('date', today())
+            ->where(fn($q) => $q->where('branch_id', $user->branch_id)->orWhereNull('branch_id'))
+            ->active()
+            ->first();
+
+        if (!$session) {
+            return back()->with('error', 'Sesi absensi belum dibuka oleh HRD.');
+        }
+
+        if (!$session->isCheckOutOpen()) {
+            return back()->with('error', 'Waktu check-out belum dibuka atau telah berakhir (jadwal: ' . substr($session->check_out_start, 0, 5) . ' - ' . substr($session->check_out_end, 0, 5) . ').');
+        }
 
         $attendance = Attendance::where('user_id', $user->id)
             ->whereDate('created_at', today())

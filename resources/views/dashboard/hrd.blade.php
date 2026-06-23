@@ -94,6 +94,49 @@
         </div>
     </div>
 
+    {{-- Quick Action: Atur Sesi Absensi --}}
+    <div class="oti-card mb-4">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2" style="background: rgba(13,202,240,0.1);">
+                    <i class="bi bi-clock-history fs-4" style="color: #0dcaf0;"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                        Sesi Absensi Hari Ini
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        {{ $today->translatedFormat('l, d F Y') }}
+                        @if($todaySession)
+                            &middot; Check-In: {{ substr($todaySession->check_in_start, 0, 5) }}-{{ substr($todaySession->check_in_end, 0, 5) }}
+                            &middot; Check-Out: {{ substr($todaySession->check_out_start, 0, 5) }}-{{ substr($todaySession->check_out_end, 0, 5) }}
+                        @endif
+                    </p>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                @if($todaySession)
+                    <a href="{{ route('attendance-sessions.toggle', $todaySession) }}"
+                       class="btn {{ $todaySession->is_active ? 'btn-warning' : 'btn-success' }}"
+                       onclick="return confirm('{{ $todaySession->is_active ? 'Tutup' : 'Buka' }} sesi absensi hari ini?')">
+                        <i class="bi {{ $todaySession->is_active ? 'bi-pause-circle' : 'bi-play-circle' }} me-1"></i>
+                        {{ $todaySession->is_active ? 'Tutup Absen' : 'Buka Absen' }}
+                    </a>
+                    <a href="{{ route('attendance-sessions.edit', $todaySession) }}" class="btn btn-info text-white">
+                        <i class="bi bi-pencil me-1"></i>Edit Sesi
+                    </a>
+                @else
+                    <a href="{{ route('attendance-sessions.create') }}?date={{ $today->format('Y-m-d') }}" class="btn oti-btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i>Buka Absen Hari Ini
+                    </a>
+                @endif
+                <a href="{{ route('attendance-sessions.index') }}" class="btn oti-btn-outline">
+                    <i class="bi bi-gear me-1"></i>Atur Sesi
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="row g-4 mb-4">
         <div class="col-lg-7">
             <div class="oti-card">

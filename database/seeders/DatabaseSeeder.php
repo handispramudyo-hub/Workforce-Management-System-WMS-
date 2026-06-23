@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             NationalHolidaySeeder::class,
             BranchShiftRequirementSeeder::class,
+            AttendanceSessionSeeder::class,
         ]);
     }
 }

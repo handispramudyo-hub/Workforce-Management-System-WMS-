@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Attendance;
+use App\Models\AttendanceSession;
 use App\Models\Branch;
 use App\Models\Leave;
 use App\Models\Shift;
@@ -52,9 +53,11 @@ class DashboardController extends Controller
         $pendingLeaves = Leave::pending()->count();
         $pendingSwaps = ShiftSwap::pending()->count();
 
+        $todaySession = AttendanceSession::where('date', $today)->first();
+
         return view('dashboard.hrd', compact(
             'totalKaryawan', 'totalCabang', 'hadirHariIni', 'terlambatHariIni',
-            'branchStats', 'pendingLeaves', 'pendingSwaps', 'today'
+            'branchStats', 'pendingLeaves', 'pendingSwaps', 'today', 'todaySession'
         ));
     }
 

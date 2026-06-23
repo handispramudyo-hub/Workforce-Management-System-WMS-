@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AttendanceSessionController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
@@ -66,6 +67,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/holidays', [HolidayController::class, 'index'])->name('holidays.index');
         Route::post('/holidays', [HolidayController::class, 'store'])->name('holidays.store');
         Route::delete('/holidays/{holiday}', [HolidayController::class, 'destroy'])->name('holidays.destroy');
+
+        Route::get('/attendance-sessions', [AttendanceSessionController::class, 'index'])->name('attendance-sessions.index');
+        Route::get('/attendance-sessions/create', [AttendanceSessionController::class, 'create'])->name('attendance-sessions.create');
+        Route::post('/attendance-sessions', [AttendanceSessionController::class, 'store'])->name('attendance-sessions.store');
+        Route::get('/attendance-sessions/{attendanceSession}/edit', [AttendanceSessionController::class, 'edit'])->name('attendance-sessions.edit');
+        Route::put('/attendance-sessions/{attendanceSession}', [AttendanceSessionController::class, 'update'])->name('attendance-sessions.update');
+        Route::delete('/attendance-sessions/{attendanceSession}', [AttendanceSessionController::class, 'destroy'])->name('attendance-sessions.destroy');
+        Route::patch('/attendance-sessions/{attendanceSession}/toggle', [AttendanceSessionController::class, 'toggle'])->name('attendance-sessions.toggle');
     });
 });
 
