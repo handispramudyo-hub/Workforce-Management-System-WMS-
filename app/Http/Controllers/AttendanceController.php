@@ -38,7 +38,7 @@ class AttendanceController extends Controller
                 ->where(fn($q) => $q->where('branch_id', $user->branch_id)->orWhereNull('branch_id'))
                 ->first();
 
-            return view('attendance.karyawan', compact('attendances', 'month', 'year', 'hadir', 'terlambat', 'alpha', 'totalLateMinutes', 'todaySession', 'today'));
+            return view('attendance.karyawan', compact('user', 'attendances', 'month', 'year', 'hadir', 'terlambat', 'alpha', 'totalLateMinutes', 'todaySession', 'today'));
         }
 
         $branchId = $request->get('branch_id', $user->branch_id);

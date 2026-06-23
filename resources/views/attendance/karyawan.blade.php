@@ -40,6 +40,61 @@
     </div>
 </div>
 
+{{-- Check-In / Check-Out Card --}}
+@if($todaySession?->is_active)
+<div class="oti-card mb-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="rounded-3 p-2" style="background: rgba(229,57,53,0.1);">
+                <i class="bi bi-box-arrow-in-right fs-4" style="color: #E53935;"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; font-size:1rem;">
+                    @if($user->hasCheckedInToday() && !$user->hasCheckedOutToday())
+                        Check-Out
+                    @elseif(!$user->hasCheckedInToday())
+                        Check-In
+                    @else
+                        Selesai
+                    @endif
+                </h5>
+                <p class="text-muted small mb-0">
+                    @if($user->hasCheckedInToday() && !$user->hasCheckedOutToday())
+                        Anda sudah check-in. Silakan check-out jika sudah selesai bekerja.
+                    @elseif(!$user->hasCheckedInToday())
+                        Anda belum check-in hari ini.
+                    @else
+                        Anda sudah check-in dan check-out hari ini.
+                    @endif
+                </p>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            @if(!$user->hasCheckedInToday())
+                <form action="{{ route('attendance.check-in') }}" method="POST" id="checkInForm">
+                    @csrf
+                    <input type="hidden" name="latitude" id="ci-lat">
+                    <input type="hidden" name="longitude" id="ci-lng">
+                    <button type="button" class="btn oti-btn-primary" style="padding:10px 24px;" onclick="doCheckIn()">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Check-In
+                    </button>
+                </form>
+            @endif
+            @if($user->hasCheckedInToday() && !$user->hasCheckedOutToday())
+                <form action="{{ route('attendance.check-out') }}" method="POST" id="checkOutForm">
+                    @csrf
+                    <input type="hidden" name="latitude" id="co-lat">
+                    <input type="hidden" name="longitude" id="co-lng">
+                    <button type="button" class="btn oti-btn-secondary" style="padding:10px 24px;" onclick="doCheckOut()">
+                        <i class="bi bi-box-arrow-right me-1"></i>Check-Out
+                    </button>
+                </form>
+            @endif
+        </div>
+    </div>
+</div>
+@endif
+
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
     <h4 class="fw-bold mb-0" style="font-family:'Poppins',sans-serif;">
         <i class="bi bi-clock-history me-2" style="color:var(--oti-red);"></i>Riwayat Absensi Saya
@@ -156,4 +211,40 @@
         </div>
     @endif
 </div>
+
+@push('scripts')
+<script>
+function doCheckIn() {
+    if (!navigator.geolocation) {
+        alert('Browser Anda tidak mendukung GPS.');
+        return;
+    }
+    document.getElementById('checkInForm').querySelector('button[type=button]').disabled = true;
+    document.getElementById('checkInForm').querySelector('button[type=button]').innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        document.getElementById('ci-lat').value = pos.coords.latitude;
+        document.getElementById('ci-lng').value = pos.coords.longitude;
+        document.getElementById('checkInForm').submit();
+    }, function() {
+        document.getElementById('checkInForm').submit();
+    }, {enableHighAccuracy: true, timeout: 10000});
+}
+
+function doCheckOut() {
+    if (!navigator.geolocation) {
+        alert('Browser Anda tidak mendukung GPS.');
+        return;
+    }
+    document.getElementById('checkOutForm').querySelector('button[type=button]').disabled = true;
+    document.getElementById('checkOutForm').querySelector('button[type=button]').innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        document.getElementById('co-lat').value = pos.coords.latitude;
+        document.getElementById('co-lng').value = pos.coords.longitude;
+        document.getElementById('checkOutForm').submit();
+    }, function() {
+        document.getElementById('checkOutForm').submit();
+    }, {enableHighAccuracy: true, timeout: 10000});
+}
+</script>
+@endpush
 </x-app-layout>
