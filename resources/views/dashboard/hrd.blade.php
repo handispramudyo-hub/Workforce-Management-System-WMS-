@@ -116,12 +116,14 @@
             </div>
             <div class="d-flex gap-2">
                 @if($todaySession)
-                    <a href="{{ route('attendance-sessions.toggle', $todaySession) }}"
-                       class="btn {{ $todaySession->is_active ? 'btn-warning' : 'btn-success' }}"
-                       onclick="return confirm('{{ $todaySession->is_active ? 'Tutup' : 'Buka' }} sesi absensi hari ini?')">
-                        <i class="bi {{ $todaySession->is_active ? 'bi-pause-circle' : 'bi-play-circle' }} me-1"></i>
-                        {{ $todaySession->is_active ? 'Tutup Absen' : 'Buka Absen' }}
-                    </a>
+                    <form action="{{ route('attendance-sessions.toggle', $todaySession) }}" method="POST"
+                          onsubmit="return confirm('{{ $todaySession->is_active ? 'Tutup' : 'Buka' }} sesi absensi hari ini?')">
+                        @csrf @method('PATCH')
+                        <button type="submit" class="btn {{ $todaySession->is_active ? 'btn-warning' : 'btn-success' }}">
+                            <i class="bi {{ $todaySession->is_active ? 'bi-pause-circle' : 'bi-play-circle' }} me-1"></i>
+                            {{ $todaySession->is_active ? 'Tutup Absen' : 'Buka Absen' }}
+                        </button>
+                    </form>
                     <a href="{{ route('attendance-sessions.edit', $todaySession) }}" class="btn btn-info text-white">
                         <i class="bi bi-pencil me-1"></i>Edit Sesi
                     </a>
