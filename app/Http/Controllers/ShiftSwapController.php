@@ -83,10 +83,6 @@ class ShiftSwapController extends Controller
             return back()->with('error', 'Shift target tidak valid.');
         }
 
-        if ($requesterShift->shift_type !== $targetShift->shift_type) {
-            return back()->with('error', 'Tipe shift harus sama (Pagi dengan Pagi, Siang dengan Siang).');
-        }
-
         ShiftSwap::create([
             'requester_id' => $user->id,
             'target_id' => $validated['target_id'],
