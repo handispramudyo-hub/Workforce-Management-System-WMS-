@@ -9,70 +9,55 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="container-fluid vh-100 d-flex p-0" style="background: var(--bg);">
-        <div class="row w-100 m-0">
-            {{-- Left: Brand Panel --}}
-            <div class="col-lg-6 d-none d-lg-flex flex-column position-relative overflow-hidden" style="background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #212121 100%);">
-                {{-- Decorative circles --}}
-                <div style="position:absolute; top:-80px; right:-80px; width:300px; height:300px; border-radius:50%; background:rgba(229,57,53,0.12);"></div>
-                <div style="position:absolute; bottom:-100px; left:-60px; width:250px; height:250px; border-radius:50%; background:rgba(255,193,7,0.06);"></div>
+    <div class="min-vh-100 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #212121 100%);">
+        <div class="row w-100 m-0" style="max-width:1000px;">
+            {{-- Left: Brand --}}
+            <div class="col-lg-5 d-none d-lg-flex flex-column align-items-center justify-content-center text-center p-5 position-relative overflow-hidden" style="background:rgba(255,255,255,0.03); border-radius:20px 0 0 20px;">
+                <div style="position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:rgba(229,57,53,0.08);"></div>
+                <div style="position:absolute; bottom:-80px; left:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,193,7,0.05);"></div>
 
-                <div class="flex-grow-1 d-flex flex-column align-items-center justify-content-center p-5" style="position:relative; z-index:1;">
-                    {{-- Logo icon --}}
-                    <div class="mb-4" style="width:90px; height:90px; border-radius:20px; background:linear-gradient(135deg, var(--oti-red), #C62828); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 32px rgba(229,57,53,0.3);">
-                        <i class="bi bi-egg-fried" style="font-size:2.8rem; color:var(--oti-yellow);"></i>
-                    </div>
-
-                    <h1 class="font-heading text-white text-center" style="font-weight:700; font-size:2rem; letter-spacing:-0.5px;">
-                        OTI Fried Chicken
-                    </h1>
-                    <p class="text-white-50 text-center mt-2 mb-5" style="font-size:1rem; max-width:320px; line-height:1.6;">
-                        Workforce Management System — Kelola shift, absensi GPS, cuti, dan payroll dalam satu platform.
-                    </p>
-
-                    {{-- Feature badges --}}
-                    <div class="d-flex flex-wrap gap-3 justify-content-center" style="max-width:400px;">
-                        <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.06); border-radius:10px; backdrop-filter:blur(8px);">
-                            <i class="bi bi-people-fill" style="color:var(--oti-yellow);"></i>
-                            <span class="small text-white-50 fw-semibold">29 Cabang</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.06); border-radius:10px; backdrop-filter:blur(8px);">
-                            <i class="bi bi-calendar-check" style="color:var(--oti-yellow);"></i>
-                            <span class="small text-white-50 fw-semibold">Shift Management</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.06); border-radius:10px; backdrop-filter:blur(8px);">
-                            <i class="bi bi-geo-alt-fill" style="color:var(--oti-yellow);"></i>
-                            <span class="small text-white-50 fw-semibold">GPS Absensi</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.06); border-radius:10px; backdrop-filter:blur(8px);">
-                            <i class="bi bi-file-earmark-text" style="color:var(--oti-yellow);"></i>
-                            <span class="small text-white-50 fw-semibold">Payroll Export</span>
-                        </div>
-                    </div>
+                <div style="width:72px; height:72px; border-radius:18px; background:linear-gradient(135deg, var(--oti-red), #C62828); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(229,57,53,0.3);">
+                    <i class="bi bi-egg-fried" style="font-size:2.2rem; color:var(--oti-yellow);"></i>
                 </div>
 
-                {{-- Footer --}}
-                <div class="text-center pb-4" style="position:relative; z-index:1;">
-                    <p class="text-white-50 small mb-0" style="opacity:0.4;">&copy; {{ date('Y') }} OTI Fried Chicken</p>
+                <h2 class="font-heading text-white mt-3 mb-1" style="font-weight:700; font-size:1.5rem;">OTI Fried Chicken</h2>
+                <p class="text-white-50 small" style="opacity:0.7;">Workforce Management System</p>
+
+                <hr class="w-50 my-4" style="border-color:rgba(255,255,255,0.08);">
+
+                <div class="d-flex flex-column gap-2 w-100" style="max-width:200px;">
+                    <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.05); border-radius:8px;">
+                        <i class="bi bi-people-fill small" style="color:var(--oti-yellow);"></i>
+                        <span class="small text-white-50">29 Cabang</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.05); border-radius:8px;">
+                        <i class="bi bi-calendar-check small" style="color:var(--oti-yellow);"></i>
+                        <span class="small text-white-50">Shift Management</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.05); border-radius:8px;">
+                        <i class="bi bi-geo-alt-fill small" style="color:var(--oti-yellow);"></i>
+                        <span class="small text-white-50">GPS Absensi</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.05); border-radius:8px;">
+                        <i class="bi bi-file-earmark-text small" style="color:var(--oti-yellow);"></i>
+                        <span class="small text-white-50">Payroll Export</span>
+                    </div>
                 </div>
             </div>
 
-            {{-- Right: Form Panel --}}
-            <div class="col-lg-6 d-flex align-items-center justify-content-center p-4" style="background: var(--bg);">
-                <div style="width:100%; max-width:420px;">
-                    {{-- Mobile logo --}}
+            {{-- Right: Form --}}
+            <div class="col-lg-7 d-flex align-items-center justify-content-center p-4 p-lg-5" style="background:var(--card); border-radius:0 20px 20px 0;">
+                <div style="width:100%; max-width:400px;">
+                    {{-- Mobile header --}}
                     <div class="text-center mb-4 d-lg-none">
-                        <div style="width:60px; height:60px; border-radius:16px; background:var(--oti-red); display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px;">
-                            <i class="bi bi-egg-fried" style="font-size:1.8rem; color:var(--oti-yellow);"></i>
+                        <div style="width:56px; height:56px; border-radius:14px; background:var(--oti-red); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                            <i class="bi bi-egg-fried" style="font-size:1.6rem; color:var(--oti-yellow);"></i>
                         </div>
-                        <h4 class="font-heading fw-bold" style="color:var(--oti-dark);">OTI Fried Chicken</h4>
+                        <h5 class="font-heading fw-bold mb-0" style="color:var(--oti-dark);">OTI Fried Chicken</h5>
                         <p class="text-muted small">Workforce Management System</p>
+                        <hr style="border-color:#eee;">
                     </div>
-
-                    {{-- Form card --}}
-                    <div style="background:var(--card); border-radius:16px; padding:36px 32px; box-shadow:0 1px 4px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);">
-                        {{ $slot }}
-                    </div>
+                    {{ $slot }}
                 </div>
             </div>
         </div>
