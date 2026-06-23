@@ -169,7 +169,12 @@
                 @forelse($attendances as $att)
                     <tr>
                         <td class="fw-semibold">{{ $att->created_at->translatedFormat('d M Y') }}</td>
-                        <td>{{ $att->shift->start_time->format('H:i') }} - {{ $att->shift->end_time->format('H:i') }}</td>
+                        <td>
+                            <div class="d-flex flex-column gap-1">
+                                <span>{!! $att->shift->shift_badge !!}</span>
+                                <span class="text-muted" style="font-size:0.75rem;">{{ $att->shift->start_time->format('H:i') }} - {{ $att->shift->end_time->format('H:i') }}</span>
+                            </div>
+                        </td>
                         <td>{{ $att->check_in ? $att->check_in->format('H:i:s') : '-' }}</td>
                         <td>{{ $att->check_out ? $att->check_out->format('H:i:s') : '-' }}</td>
                         <td>

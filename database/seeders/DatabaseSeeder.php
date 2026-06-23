@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             NationalHolidaySeeder::class,
             BranchShiftRequirementSeeder::class,
             AttendanceSessionSeeder::class,
+            ShiftSeeder::class,
         ]);
     }
 }
