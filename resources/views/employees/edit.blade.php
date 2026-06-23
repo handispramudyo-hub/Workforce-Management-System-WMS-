@@ -1,18 +1,25 @@
 <x-app-layout>
+    @section('title', 'Edit Karyawan')
+    @section('breadcrumb')
+        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('employees.index') }}">Data Karyawan</a></li>
+        <li class="breadcrumb-item active">Edit Karyawan</li>
+    @endsection
+
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <h4 class="fw-bold text-danger mb-4"><i class="bi bi-pencil me-2"></i>Edit Karyawan</h4>
-            <div class="card border-0 shadow-sm">
+            <h4 class="fw-bold mb-4"><i class="bi bi-pencil me-2" style="color:var(--oti-red);"></i>Edit Karyawan: {{ $employee->name }}</h4>
+            <div class="oti-card">
                 <div class="card-body">
                     <form action="{{ route('employees.update', $employee) }}" method="POST">
-                        @csrf @method('PATCH')
+                        @csrf @method('PUT')
                         <div class="row mb-3">
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">Nama Lengkap</label>
+                                <label class="form-label fw-semibold">Nama</label>
                                 <input type="text" name="name" class="form-control" value="{{ $employee->name }}" required>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">Employee ID</label>
+                                <label class="form-label fw-semibold">NIK</label>
                                 <input type="text" name="employee_id" class="form-control" value="{{ $employee->employee_id }}" required>
                             </div>
                             <div class="col-md-4">
@@ -26,7 +33,7 @@
                                 <input type="email" name="email" class="form-control" value="{{ $employee->email }}" required>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">No. Telepon</label>
+                                <label class="form-label fw-semibold">Phone</label>
                                 <input type="text" name="phone" class="form-control" value="{{ $employee->phone }}">
                             </div>
                             <div class="col-md-2">
@@ -68,11 +75,11 @@
                         </div>
                         <div class="form-check mb-3">
                             <input type="checkbox" name="is_active" class="form-check-input" value="1" id="activeCheck" {{ $employee->is_active ? 'checked' : '' }}>
-                            <label class="form-check-label" for="activeCheck">Aktif</label>
+                            <label class="form-check-label fw-semibold" for="activeCheck">Aktif</label>
                         </div>
                         <div class="d-flex justify-content-between">
-                            <a href="{{ route('employees.index') }}" class="btn btn-outline-secondary">Batal</a>
-                            <button type="submit" class="btn btn-danger">Simpan</button>
+                            <a href="{{ route('employees.index') }}" class="oti-btn oti-btn-outline">Batal</a>
+                            <button type="submit" class="oti-btn oti-btn-primary">Perbarui</button>
                         </div>
                     </form>
                 </div>

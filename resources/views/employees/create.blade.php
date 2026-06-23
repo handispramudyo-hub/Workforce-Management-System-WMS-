@@ -1,18 +1,25 @@
 <x-app-layout>
+    @section('title', 'Tambah Karyawan')
+    @section('breadcrumb')
+        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('employees.index') }}">Data Karyawan</a></li>
+        <li class="breadcrumb-item active">Tambah Karyawan</li>
+    @endsection
+
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <h4 class="fw-bold text-danger mb-4"><i class="bi bi-person-plus me-2"></i>Tambah Karyawan</h4>
-            <div class="card border-0 shadow-sm">
+            <h4 class="fw-bold mb-4"><i class="bi bi-person-plus me-2" style="color:var(--oti-red);"></i>Tambah Karyawan</h4>
+            <div class="oti-card">
                 <div class="card-body">
                     <form action="{{ route('employees.store') }}" method="POST">
                         @csrf
                         <div class="row mb-3">
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">Nama Lengkap</label>
+                                <label class="form-label fw-semibold">Nama</label>
                                 <input type="text" name="name" class="form-control" required>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">Employee ID</label>
+                                <label class="form-label fw-semibold">NIK</label>
                                 <input type="text" name="employee_id" class="form-control" placeholder="EMP-XXX" required>
                             </div>
                             <div class="col-md-4">
@@ -26,7 +33,7 @@
                                 <input type="email" name="email" class="form-control" required>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-semibold">No. Telepon</label>
+                                <label class="form-label fw-semibold">Phone</label>
                                 <input type="text" name="phone" class="form-control">
                             </div>
                             <div class="col-md-2">
@@ -67,8 +74,8 @@
                             </div>
                         </div>
                         <div class="d-flex justify-content-between">
-                            <a href="{{ route('employees.index') }}" class="btn btn-outline-secondary">Batal</a>
-                            <button type="submit" class="btn btn-danger">Simpan</button>
+                            <a href="{{ route('employees.index') }}" class="oti-btn oti-btn-outline">Batal</a>
+                            <button type="submit" class="oti-btn oti-btn-primary">Simpan</button>
                         </div>
                     </form>
                 </div>

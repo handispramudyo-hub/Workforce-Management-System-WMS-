@@ -1,91 +1,179 @@
+@section('title', 'Dashboard HRD')
+
+@section('breadcrumb')
+    <li class="breadcrumb-item active">Dashboard</li>
+@endsection
+
 <x-app-layout>
     <div class="row mb-4">
         <div class="col-12">
-            <h4 class="fw-bold text-danger">
-                <i class="bi bi-speedometer2 me-2"></i>Dashboard HRD Pusat
-            </h4>
-            <p class="text-muted mb-0">Ringkasan operasional seluruh cabang OTI Fried Chicken — {{ $today->translatedFormat('l, d F Y') }}</p>
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2" style="background: rgba(229,57,53,0.1);">
+                    <i class="bi bi-speedometer2 fs-3" style="color: #E53935;"></i>
+                </div>
+                <div>
+                    <h4 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                        Dashboard HRD Pusat
+                    </h4>
+                    <p class="text-muted mb-0" style="font-family: 'Inter', sans-serif;">
+                        <i class="bi bi-calendar3 me-1"></i>{{ $today->translatedFormat('l, d F Y') }}
+                    </p>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="text-primary mb-2"><i class="bi bi-people-fill fs-2"></i></div>
-                    <h3 class="fw-bold mb-0">{{ $totalKaryawan }}</h3>
-                    <small class="text-muted">Total Karyawan Aktif</small>
+        <div class="col">
+            <div class="oti-stat" style="border-left: 4px solid #E53935;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle p-3" style="background: rgba(229,57,53,0.1);">
+                        <i class="bi bi-people fs-4" style="color: #E53935;"></i>
+                    </div>
+                    <div>
+                        <small class="text-uppercase fw-semibold" style="font-size: 11px; color: #757575; letter-spacing: 0.5px;">Total Karyawan Aktif</small>
+                        <h3 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">{{ $totalKaryawan }}</h3>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="text-success mb-2"><i class="bi bi-building fs-2"></i></div>
-                    <h3 class="fw-bold mb-0">{{ $totalCabang }}</h3>
-                    <small class="text-muted">Cabang Aktif</small>
+        <div class="col">
+            <div class="oti-stat" style="border-left: 4px solid #0dcaf0;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle p-3" style="background: rgba(13,202,240,0.1);">
+                        <i class="bi bi-building fs-4" style="color: #0dcaf0;"></i>
+                    </div>
+                    <div>
+                        <small class="text-uppercase fw-semibold" style="font-size: 11px; color: #757575; letter-spacing: 0.5px;">Cabang Aktif</small>
+                        <h3 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">{{ $totalCabang }}</h3>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="text-info mb-2"><i class="bi bi-check-circle-fill fs-2"></i></div>
-                    <h3 class="fw-bold mb-0">{{ $hadirHariIni }}</h3>
-                    <small class="text-muted">Hadir Hari Ini</small>
+        <div class="col">
+            <div class="oti-stat" style="border-left: 4px solid #198754;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle p-3" style="background: rgba(25,135,84,0.1);">
+                        <i class="bi bi-check-circle fs-4" style="color: #198754;"></i>
+                    </div>
+                    <div>
+                        <small class="text-uppercase fw-semibold" style="font-size: 11px; color: #757575; letter-spacing: 0.5px;">Hadir Hari Ini</small>
+                        <h3 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">{{ $hadirHariIni }}</h3>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="text-warning mb-2"><i class="bi bi-clock-fill fs-2"></i></div>
-                    <h3 class="fw-bold mb-0">{{ $terlambatHariIni }}</h3>
-                    <small class="text-muted">Terlambat Hari Ini</small>
+        <div class="col">
+            <div class="oti-stat" style="border-left: 4px solid #FFC107;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle p-3" style="background: rgba(255,193,7,0.15);">
+                        <i class="bi bi-clock fs-4" style="color: #FFC107;"></i>
+                    </div>
+                    <div>
+                        <small class="text-uppercase fw-semibold" style="font-size: 11px; color: #757575; letter-spacing: 0.5px;">Terlambat</small>
+                        <h3 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">{{ $terlambatHariIni }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="oti-stat" style="border-left: 4px solid #6f42c1;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle p-3" style="background: rgba(111,66,193,0.1);">
+                        <i class="bi bi-inbox fs-4" style="color: #6f42c1;"></i>
+                    </div>
+                    <div>
+                        <small class="text-uppercase fw-semibold" style="font-size: 11px; color: #757575; letter-spacing: 0.5px;">Pending</small>
+                        <div class="d-flex gap-2 mt-1">
+                            <span class="badge" style="background: #E53935;">Cuti {{ $pendingLeaves }}</span>
+                            <span class="badge" style="background: #FFC107; color: #212121;">Swap {{ $pendingSwaps }}</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-bottom">
-                    <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart me-2"></i>Progress Check-in Per Cabang</h6>
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="oti-card">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                        <i class="bi bi-bar-chart-line me-2" style="color: #E53935;"></i>Progress Check-in Per Cabang
+                    </h5>
+                    <span class="badge rounded-pill" style="background: rgba(229,57,53,0.1); color: #E53935; font-size: 12px;">
+                        {{ $branchStats->count() }} cabang
+                    </span>
                 </div>
-                <div class="card-body">
-                    @forelse($branchStats as $branch)
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="fw-semibold small">{{ $branch->name }}</span>
-                                <span class="badge {{ $branch->attendance_percentage >= 80 ? 'bg-success' : ($branch->attendance_percentage >= 50 ? 'bg-warning text-dark' : 'bg-danger') }}">
-                                    {{ $branch->checked_in_today }}/{{ $branch->scheduled_today }} ({{ $branch->attendance_percentage }}%)
-                                </span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar {{ $branch->attendance_percentage >= 80 ? 'bg-success' : ($branch->attendance_percentage >= 50 ? 'bg-warning' : 'bg-danger') }}"
-                                     style="width: {{ $branch->attendance_percentage }}%"></div>
-                            </div>
+                @forelse($branchStats as $branch)
+                    @php
+                        $pct = $branch->attendance_percentage;
+                        if ($pct >= 80) {
+                            $barColor = '#198754';
+                            $barBg  = 'rgba(25,135,84,0.1)';
+                        } elseif ($pct >= 50) {
+                            $barColor = '#FFC107';
+                            $barBg  = 'rgba(255,193,7,0.15)';
+                        } else {
+                            $barColor = '#E53935';
+                            $barBg  = 'rgba(229,57,53,0.1)';
+                        }
+                    @endphp
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold small" style="font-family: 'Inter', sans-serif;">{{ $branch->name }}</span>
+                            <span class="small fw-semibold" style="color: {{ $barColor }};">
+                                {{ $branch->checked_in_today }}/{{ $branch->scheduled_today }} hadir ({{ $pct }}%)
+                            </span>
                         </div>
-                    @empty
-                        <p class="text-muted text-center py-3">Belum ada data hari ini.</p>
-                    @endforelse
-                </div>
+                        <div class="oti-progress">
+                            <div class="oti-progress-bar" style="width: {{ $pct }}%; background: {{ $barColor }};"></div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="text-center py-5">
+                        <i class="bi bi-emoji-frown fs-1 text-muted"></i>
+                        <p class="text-muted mt-2 mb-0">Belum ada data hari ini.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm mb-3">
-                <div class="card-header bg-white border-bottom">
-                    <h6 class="fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>Persetujuan Pending</h6>
-                </div>
-                <div class="card-body">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Cuti Pending</span>
-                        <span class="badge bg-warning fs-6">{{ $pendingLeaves }}</span>
+        <div class="col-lg-5">
+            <div class="oti-card mb-3">
+                <h5 class="fw-bold mb-3" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                    <i class="bi bi-clipboard-check me-2" style="color: #0dcaf0;"></i>Ringkasan Kehadiran
+                </h5>
+                <div class="d-flex gap-3">
+                    <div class="flex-fill text-center p-3 rounded-3" style="background: rgba(25,135,84,0.1);">
+                        <i class="bi bi-check-circle-fill fs-3" style="color: #198754;"></i>
+                        <h4 class="fw-bold mb-0 mt-2" style="font-family: 'Poppins', sans-serif; color: #212121;">{{ $hadirHariIni }}</h4>
+                        <small class="text-muted">Hadir</small>
                     </div>
-                    <div class="d-flex justify-content-between">
-                        <span>Tukar Shift Pending</span>
-                        <span class="badge bg-info fs-6">{{ $pendingSwaps }}</span>
+                    <div class="flex-fill text-center p-3 rounded-3" style="background: rgba(255,193,7,0.15);">
+                        <i class="bi bi-clock-fill fs-3" style="color: #FFC107;"></i>
+                        <h4 class="fw-bold mb-0 mt-2" style="font-family: 'Poppins', sans-serif; color: #212121;">{{ $terlambatHariIni }}</h4>
+                        <small class="text-muted">Terlambat</small>
+                    </div>
+                </div>
+            </div>
+            <div class="oti-card">
+                <h5 class="fw-bold mb-3" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                    <i class="bi bi-inboxes me-2" style="color: #FFC107;"></i>Persetujuan Pending
+                </h5>
+                <div class="d-flex flex-column gap-2">
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background: rgba(229,57,53,0.05);">
+                        <div>
+                            <i class="bi bi-calendar-x me-2" style="color: #E53935;"></i>
+                            <span class="fw-semibold">Cuti Pending</span>
+                        </div>
+                        <span class="badge rounded-pill fs-6 px-3" style="background: #E53935;">{{ $pendingLeaves }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background: rgba(13,202,240,0.05);">
+                        <div>
+                            <i class="bi bi-arrow-left-right me-2" style="color: #0dcaf0;"></i>
+                            <span class="fw-semibold">Tukar Shift Pending</span>
+                        </div>
+                        <span class="badge rounded-pill fs-6 px-3" style="background: #0dcaf0;">{{ $pendingSwaps }}</span>
                     </div>
                 </div>
             </div>

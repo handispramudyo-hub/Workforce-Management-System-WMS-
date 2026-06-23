@@ -1,47 +1,66 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <div class="text-center mb-4">
+        <h3 class="font-heading fw-bold" style="color:var(--oti-dark);">Selamat Datang</h3>
+        <p class="text-muted" style="font-size:0.9rem;">Silakan login untuk melanjutkan</p>
+    </div>
+
+    <x-auth-session-status class="mb-3" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="mb-3">
+            <label for="email" class="form-label fw-semibold" style="font-size:0.85rem;">Email</label>
+            <div class="input-group">
+                <span class="input-group-text" style="background:#f8f9fa; border-right:none;">
+                    <i class="bi bi-envelope" style="color:#999;"></i>
+                </span>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                    class="form-control @error('email') is-invalid @enderror"
+                    style="border-left:none; padding-left:0; font-size:0.9rem;"
+                    placeholder="Masukkan email Anda">
+            </div>
+            @error('email')
+                <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle me-1"></i>{{ $message }}</div>
+            @enderror
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="mb-3">
+            <label for="password" class="form-label fw-semibold" style="font-size:0.85rem;">Password</label>
+            <div class="input-group">
+                <span class="input-group-text" style="background:#f8f9fa; border-right:none;">
+                    <i class="bi bi-lock" style="color:#999;"></i>
+                </span>
+                <input id="password" type="password" name="password" required
+                    class="form-control @error('password') is-invalid @enderror"
+                    style="border-left:none; padding-left:0; font-size:0.9rem;"
+                    placeholder="Masukkan password">
+            </div>
+            @error('password')
+                <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+                <input type="checkbox" name="remember" id="remember" class="form-check-input">
+                <label for="remember" class="form-check-label" style="font-size:0.85rem; color:#666;">Ingat Saya</label>
+            </div>
+            @if(Route::has('password.request'))
+                <a href="{{ route('password.request') }}" style="font-size:0.85rem; color:var(--oti-red); text-decoration:none;">
+                    Lupa Password?
                 </a>
             @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
         </div>
+
+        <button type="submit" class="btn oti-btn-primary w-100 py-2" style="font-size:0.95rem;">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+        </button>
     </form>
+
+    <div class="text-center mt-4">
+        <p class="text-muted" style="font-size:0.75rem;">
+            <i class="bi bi-shield-check me-1"></i>OTI Fried Chicken &copy; {{ date('Y') }}
+        </p>
+    </div>
 </x-guest-layout>

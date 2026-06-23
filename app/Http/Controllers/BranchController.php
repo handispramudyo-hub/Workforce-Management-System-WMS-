@@ -9,12 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class BranchController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('role:hrd')->except('index');
-    }
-
     public function index()
     {
         $branches = Branch::orderBy('name')->withCount('users')->get();

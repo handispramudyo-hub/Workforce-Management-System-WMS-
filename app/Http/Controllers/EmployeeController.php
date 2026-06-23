@@ -10,12 +10,6 @@ use Illuminate\Support\Facades\Hash;
 
 class EmployeeController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('role:hrd');
-    }
-
     public function index()
     {
         $employees = User::orderBy('name')->with('branch')->paginate(20);

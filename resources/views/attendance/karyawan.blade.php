@@ -1,80 +1,124 @@
 <x-app-layout>
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-        <h4 class="fw-bold text-danger mb-0"><i class="bi bi-clock-history me-2"></i>Riwayat Kehadiran</h4>
-        <form method="GET" class="d-flex gap-2 mt-2 mt-md-0">
-            <select name="month" class="form-select form-select-sm" style="width:auto;">
-                @for($m = 1; $m <= 12; $m++)
-                    <option value="{{ $m }}" {{ $month == $m ? 'selected' : '' }}>{{ \Carbon\Carbon::create()->month($m)->translatedFormat('F') }}</option>
-                @endfor
-            </select>
-            <select name="year" class="form-select form-select-sm" style="width:auto;">
-                @for($y = now()->year - 1; $y <= now()->year + 1; $y++)
-                    <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
-                @endfor
-            </select>
-            <button class="btn btn-sm btn-danger">Filter</button>
-        </form>
-    </div>
+@section('title', 'Absensi')
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Riwayat Absensi</li>
+@endsection
 
-    <div class="row g-2 mb-4">
-        <div class="col-3">
-            <div class="card text-center p-2 border-success">
-                <div class="text-success fw-bold">{{ $hadir }}</div>
-                <small class="text-muted">Hadir</small>
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+    <h4 class="fw-bold mb-0" style="font-family:'Poppins',sans-serif;">
+        <i class="bi bi-clock-history me-2" style="color:var(--oti-red);"></i>Riwayat Absensi Saya
+    </h4>
+    <form method="GET" class="d-flex gap-2 mt-2 mt-md-0">
+        <select name="month" class="form-select form-select-sm" style="width:auto;">
+            @for($m = 1; $m <= 12; $m++)
+                <option value="{{ $m }}" {{ $month == $m ? 'selected' : '' }}>{{ \Carbon\Carbon::create()->month($m)->translatedFormat('F') }}</option>
+            @endfor
+        </select>
+        <select name="year" class="form-select form-select-sm" style="width:auto;">
+            @for($y = now()->year - 2; $y <= now()->year; $y++)
+                <option value="{{ $y }}" {{ $year == $y ? 'selected' : '' }}>{{ $y }}</option>
+            @endfor
+        </select>
+        <button type="submit" class="oti-btn-primary" style="padding:6px 16px;font-size:0.85rem;">
+            <i class="bi bi-funnel me-1"></i>Filter
+        </button>
+    </form>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="oti-card p-3 d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:48px;height:48px;background:#E8F5E9;color:#2E7D32;font-size:1.5rem;">
+                <i class="bi bi-check-circle-fill"></i>
             </div>
-        </div>
-        <div class="col-3">
-            <div class="card text-center p-2 border-warning">
-                <div class="text-warning fw-bold">{{ $terlambat }}</div>
-                <small class="text-muted">Terlambat</small>
-            </div>
-        </div>
-        <div class="col-3">
-            <div class="card text-center p-2 border-danger">
-                <div class="text-danger fw-bold">{{ $alpha }}</div>
-                <small class="text-muted">Alpha</small>
-            </div>
-        </div>
-        <div class="col-3">
-            <div class="card text-center p-2 border-info">
-                <div class="text-info fw-bold">{{ $totalLateMinutes }}'</div>
-                <small class="text-muted">Total Telat</small>
+            <div>
+                <div style="font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.2;">{{ $hadir }}</div>
+                <div style="font-size:0.8rem;color:#6c757d;font-weight:500;">Hadir</div>
             </div>
         </div>
     </div>
-
-    <div class="card border-0 shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0">
-                <thead class="table-light">
-                    <tr><th>Tanggal</th><th>Shift</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Telat</th><th>Lembur</th></tr>
-                </thead>
-                <tbody>
-                    @forelse($attendances as $att)
-                        <tr>
-                            <td>{{ $att->shift->date->format('d M Y') }}</td>
-                            <td class="small">{{ $att->shift->start_time->format('H:i') }}-{{ $att->shift->end_time->format('H:i') }}</td>
-                            <td>{{ $att->check_in ? $att->check_in->format('H:i:s') : '-' }}</td>
-                            <td>{{ $att->check_out ? $att->check_out->format('H:i:s') : '-' }}</td>
-                            <td>
-                                @switch($att->status)
-                                    @case('hadir') <span class="badge bg-success">Hadir</span> @break
-                                    @case('terlambat') <span class="badge bg-warning text-dark">Terlambat</span> @break
-                                    @case('alpha') <span class="badge bg-danger">Alpha</span> @break
-                                    @default <span class="badge bg-secondary">{{ ucfirst($att->status) }}</span>
-                                @endswitch
-                            </td>
-                            <td>{{ $att->late_minutes > 0 ? $att->late_minutes . ' mnt' : '-' }}</td>
-                            <td>{{ $att->overtime_minutes > 0 ? $att->overtime_minutes . ' mnt' : '-' }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada data kehadiran.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
+    <div class="col-md-4">
+        <div class="oti-card p-3 d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:48px;height:48px;background:#FFF8E1;color:#F57F17;font-size:1.5rem;">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <div>
+                <div style="font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.2;">{{ $terlambat }}</div>
+                <div style="font-size:0.8rem;color:#6c757d;font-weight:500;">Terlambat · {{ $totalLateMinutes }} menit total</div>
+            </div>
         </div>
-        <div class="card-footer bg-white">
+    </div>
+    <div class="col-md-4">
+        <div class="oti-card p-3 d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:48px;height:48px;background:#FFEBEE;color:#C62828;font-size:1.5rem;">
+                <i class="bi bi-x-circle-fill"></i>
+            </div>
+            <div>
+                <div style="font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.2;">{{ $alpha }}</div>
+                <div style="font-size:0.8rem;color:#6c757d;font-weight:500;">Alpha</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="oti-card p-0">
+    <div class="table-responsive">
+        <table class="oti-table mb-0">
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Shift</th>
+                    <th>Masuk</th>
+                    <th>Pulang</th>
+                    <th>Status</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($attendances as $att)
+                    <tr>
+                        <td class="fw-semibold">{{ $att->created_at->translatedFormat('d M Y') }}</td>
+                        <td>{{ $att->shift->start_time->format('H:i') }} - {{ $att->shift->end_time->format('H:i') }}</td>
+                        <td>{{ $att->check_in ? $att->check_in->format('H:i:s') : '-' }}</td>
+                        <td>{{ $att->check_out ? $att->check_out->format('H:i:s') : '-' }}</td>
+                        <td>
+                            @php
+                                $badgeMap = ['hadir' => 'oti-badge-hadir', 'terlambat' => 'oti-badge-terlambat', 'alpha' => 'oti-badge-alpha', 'cuti' => 'oti-badge-cuti'];
+                                $labelMap = ['hadir' => 'Hadir', 'terlambat' => 'Terlambat', 'alpha' => 'Alpha', 'cuti' => 'Cuti'];
+                            @endphp
+                            @if($att->status && isset($badgeMap[$att->status]))
+                                <span class="{{ $badgeMap[$att->status] }}">{{ $labelMap[$att->status] }}</span>
+                            @else
+                                <span class="oti-badge" style="background:#f0f0f0;color:#666;">{{ ucfirst($att->status) }}</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($att->status === 'terlambat' && $att->late_minutes > 0)
+                                <span class="fw-semibold" style="color:#F57F17;">
+                                    <i class="bi bi-clock me-1"></i>{{ $att->late_minutes }} mnt
+                                </span>
+                            @elseif($att->status === 'terlambat')
+                                <span class="fw-semibold" style="color:#F57F17;">Terlambat</span>
+                            @else
+                                -
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>Belum ada data kehadiran.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    @if(method_exists($attendances, 'links'))
+        <div class="p-3 border-top">
             {{ $attendances->appends(['month' => $month, 'year' => $year])->links() }}
         </div>
-    </div>
+    @endif
+</div>
 </x-app-layout>

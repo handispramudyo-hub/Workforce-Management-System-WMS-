@@ -1,8 +1,15 @@
 <x-app-layout>
+    @section('title', 'Tambah Cabang')
+    @section('breadcrumb')
+        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{{ route('branches.index') }}">Data Cabang</a></li>
+        <li class="breadcrumb-item active">Tambah Cabang</li>
+    @endsection
+
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <h4 class="fw-bold text-danger mb-4"><i class="bi bi-plus-circle me-2"></i>Tambah Cabang</h4>
-            <div class="card border-0 shadow-sm">
+            <h4 class="fw-bold mb-4"><i class="bi bi-plus-circle me-2" style="color:var(--oti-red);"></i>Tambah Cabang</h4>
+            <div class="oti-card">
                 <div class="card-body">
                     <form action="{{ route('branches.store') }}" method="POST">
                         @csrf
@@ -16,7 +23,7 @@
                                 <input type="text" name="code" class="form-control" placeholder="OTI-SMG-BMN" required>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label fw-semibold">Radius GPS (m)</label>
+                                <label class="form-label fw-semibold">Radius Meter</label>
                                 <input type="number" name="radius_meters" class="form-control" value="100" min="10" max="1000">
                             </div>
                         </div>
@@ -27,16 +34,16 @@
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Latitude</label>
-                                <input type="text" name="latitude" class="form-control" placeholder="-6.9903">
+                                <input type="number" step="any" name="latitude" class="form-control" placeholder="-6.9903">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Longitude</label>
-                                <input type="text" name="longitude" class="form-control" placeholder="110.4218">
+                                <input type="number" step="any" name="longitude" class="form-control" placeholder="110.4218">
                             </div>
                         </div>
                         <div class="d-flex justify-content-between">
-                            <a href="{{ route('branches.index') }}" class="btn btn-outline-secondary">Batal</a>
-                            <button type="submit" class="btn btn-danger">Simpan</button>
+                            <a href="{{ route('branches.index') }}" class="oti-btn oti-btn-outline">Batal</a>
+                            <button type="submit" class="oti-btn oti-btn-primary">Simpan</button>
                         </div>
                     </form>
                 </div>

@@ -1,68 +1,121 @@
 <x-app-layout>
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-        <h4 class="fw-bold text-danger mb-0"><i class="bi bi-people me-2"></i>Rekap Kehadiran</h4>
-        <div class="d-flex gap-2 mt-2 mt-md-0">
-            @if(isset($branches) && $branches->count() > 0)
-                <select class="form-select form-select-sm" style="width:auto;" onchange="window.location.href='?branch_id='+this.value+'&date={{ $date }}'">
-                    @foreach($branches as $b)
-                        <option value="{{ $b->id }}" {{ $branchId == $b->id ? 'selected' : '' }}>{{ $b->name }}</option>
-                    @endforeach
-                </select>
-            @endif
-            <input type="date" name="date" value="{{ $date }}" class="form-control form-control-sm" style="width:auto;" onchange="window.location.href='?branch_id={{ $branchId }}&date='+this.value">
-        </div>
-    </div>
+@section('title', 'Rekap Absensi')
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Rekap Absensi</li>
+@endsection
 
-    <div class="row g-2 mb-4">
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-3 text-center">
-                <div class="text-muted small">Dijadwalkan</div>
-                <div class="fw-bold fs-4">{{ $scheduledCount }}</div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-3 text-center">
-                <div class="text-muted small">Sudah Check-in</div>
-                <div class="fw-bold fs-4 text-success">{{ $checkedInCount }}</div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-3 text-center">
-                <div class="text-muted small">Terlambat</div>
-                <div class="fw-bold fs-4 text-warning">{{ $lateCount }}</div>
-            </div>
-        </div>
-    </div>
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+    <h4 class="fw-bold mb-0" style="font-family:'Poppins',sans-serif;">
+        <i class="bi bi-people me-2" style="color:var(--oti-red);"></i>Rekap Absensi
+    </h4>
+    <form method="GET" class="d-flex gap-2 mt-2 mt-md-0">
+        @if(isset($branches) && $branches->count() > 0)
+            <select name="branch_id" class="form-select form-select-sm" style="width:auto;">
+                @foreach($branches as $b)
+                    <option value="{{ $b->id }}" {{ $branchId == $b->id ? 'selected' : '' }}>{{ $b->name }}</option>
+                @endforeach
+            </select>
+        @endif
+        <input type="date" name="date" value="{{ $date }}" class="form-control form-control-sm" style="width:auto;">
+        <button type="submit" class="oti-btn-primary" style="padding:6px 16px;font-size:0.85rem;">
+            <i class="bi bi-funnel me-1"></i>Filter
+        </button>
+    </form>
+</div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0">
-                <thead class="table-light">
-                    <tr><th>Nama</th><th>Posisi</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Telat (mnt)</th><th>Lembur (mnt)</th></tr>
-                </thead>
-                <tbody>
-                    @forelse($attendances as $att)
-                        <tr>
-                            <td class="fw-semibold">{{ $att->user->name }}</td>
-                            <td><span class="badge bg-secondary">{{ ucfirst($att->user->position) }}</span></td>
-                            <td>{{ $att->check_in ? $att->check_in->format('H:i:s') : '-' }}</td>
-                            <td>{{ $att->check_out ? $att->check_out->format('H:i:s') : '-' }}</td>
-                            <td>
-                                @switch($att->status)
-                                    @case('hadir') <span class="badge bg-success">Hadir</span> @break
-                                    @case('terlambat') <span class="badge bg-warning text-dark">Terlambat</span> @break
-                                    @case('alpha') <span class="badge bg-danger">Alpha</span> @break
-                                    @default <span class="badge bg-secondary">{{ ucfirst($att->status) }}</span>
-                                @endswitch
-                            </td>
-                            <td>{{ $att->late_minutes }}</td>
-                            <td>{{ $att->overtime_minutes }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada data kehadiran.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="oti-card p-3 d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:48px;height:48px;background:#E3F2FD;color:#1565C0;font-size:1.5rem;">
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
+            <div>
+                <div style="font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.2;">{{ $scheduledCount }}</div>
+                <div style="font-size:0.8rem;color:#6c757d;font-weight:500;">Jadwal Hari Ini</div>
+            </div>
         </div>
     </div>
+    <div class="col-md-4">
+        <div class="oti-card p-3 d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:48px;height:48px;background:#E8F5E9;color:#2E7D32;font-size:1.5rem;">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div>
+                <div style="font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.2;">{{ $checkedInCount }}</div>
+                <div style="font-size:0.8rem;color:#6c757d;font-weight:500;">Hadir</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="oti-card p-3 d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:48px;height:48px;background:#FFF8E1;color:#F57F17;font-size:1.5rem;">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <div>
+                <div style="font-family:'Poppins',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.2;">{{ $lateCount }}</div>
+                <div style="font-size:0.8rem;color:#6c757d;font-weight:500;">Terlambat</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="oti-card p-0">
+    <div class="table-responsive">
+        <table class="oti-table mb-0">
+            <thead>
+                <tr>
+                    <th>Karyawan</th>
+                    <th>Shift</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                    <th>Jarak</th>
+                    <th>Telat (mnt)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($attendances as $att)
+                    <tr>
+                        <td class="fw-semibold">{{ $att->user->name }}</td>
+                        <td>{{ $att->shift->start_time->format('H:i') }} - {{ $att->shift->end_time->format('H:i') }}</td>
+                        <td>{{ $att->check_in ? $att->check_in->format('H:i:s') : '-' }}</td>
+                        <td>{{ $att->check_out ? $att->check_out->format('H:i:s') : '-' }}</td>
+                        <td>
+                            @php
+                                $badgeMap = ['hadir' => 'oti-badge-hadir', 'terlambat' => 'oti-badge-terlambat', 'alpha' => 'oti-badge-alpha', 'cuti' => 'oti-badge-cuti'];
+                                $labelMap = ['hadir' => 'Hadir', 'terlambat' => 'Terlambat', 'alpha' => 'Alpha', 'cuti' => 'Cuti'];
+                            @endphp
+                            @if($att->status && isset($badgeMap[$att->status]))
+                                <span class="{{ $badgeMap[$att->status] }}">{{ $labelMap[$att->status] }}</span>
+                            @else
+                                <span class="oti-badge" style="background:#f0f0f0;color:#666;">{{ ucfirst($att->status) }}</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($att->check_in_distance_meters !== null)
+                                {{ number_format($att->check_in_distance_meters, 0) }}m
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td>
+                            @if($att->late_minutes > 0)
+                                {{ $att->late_minutes }}
+                            @else
+                                -
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>Belum ada data kehadiran.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 </x-app-layout>

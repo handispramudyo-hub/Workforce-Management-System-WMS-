@@ -8,12 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class HolidayController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('role:hrd');
-    }
-
     public function index()
     {
         $holidays = NationalHoliday::orderBy('date')->paginate(20);

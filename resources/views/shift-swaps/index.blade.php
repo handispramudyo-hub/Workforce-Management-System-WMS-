@@ -1,39 +1,105 @@
 <x-app-layout>
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-        <h4 class="fw-bold text-danger mb-0"><i class="bi bi-arrow-left-right me-2"></i>Tukar Shift</h4>
-        @if(Auth::user()->isKaryawan())
-            <a href="{{ route('shift-swaps.create') }}" class="btn btn-danger btn-sm"><i class="bi bi-plus-circle me-1"></i>Ajukan Tukar Shift</a>
-        @endif
-    </div>
+@section('title', 'Tukar Shift')
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Tukar Shift</li>
+@endsection
 
-    <div class="card border-0 shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0">
-                <thead class="table-light">
-                    <tr><th>Pemohon</th><th>Shift Pemohon</th><th>Target</th><th>Shift Target</th><th>Status</th><th>Tanggal</th></tr>
-                </thead>
-                <tbody>
-                    @forelse($swaps as $swap)
-                        <tr>
-                            <td>{{ $swap->requester->name }}</td>
-                            <td class="small">{{ $swap->requesterShift->date->format('d M') }} {{ $swap->requesterShift->start_time->format('H:i') }}-{{ $swap->requesterShift->end_time->format('H:i') }}</td>
-                            <td>{{ $swap->target->name }}</td>
-                            <td class="small">{{ $swap->targetShift->date->format('d M') }} {{ $swap->targetShift->start_time->format('H:i') }}-{{ $swap->targetShift->end_time->format('H:i') }}</td>
-                            <td>
-                                @switch($swap->status)
-                                    @case('pending') <span class="badge bg-warning text-dark">Pending</span> @break
-                                    @case('approved') <span class="badge bg-success">Disetujui</span> @break
-                                    @case('rejected') <span class="badge bg-danger">Ditolak</span> @break
-                                @endswitch
-                            </td>
-                            <td class="small text-muted">{{ $swap->created_at->diffForHumans() }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="6" class="text-center text-muted py-4">Belum ada permintaan tukar shift.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-        <div class="card-footer bg-white">{{ $swaps->links() }}</div>
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h4 class="fw-heading fw-bold mb-0"><i class="bi bi-arrow-left-right me-2" style="color:var(--oti-red);"></i>Tukar Shift</h4>
+    @if(Auth::user()->isKaryawan())
+        <a href="{{ route('shift-swaps.create') }}" class="oti-btn-primary btn">
+            <i class="bi bi-plus-circle me-1"></i>Ajukan Tukar Shift
+        </a>
+    @endif
+</div>
+
+<div class="oti-card">
+    <div class="table-responsive">
+        <table class="oti-table">
+            <thead>
+                <tr>
+                    <th>Pemohon</th>
+                    <th>Shift Saya</th>
+                    <th>Target</th>
+                    <th>Shift Target</th>
+                    <th>Alasan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($swaps as $swap)
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">{{ $swap->requester->name }}</div>
+                            <small class="text-muted">{{ ucfirst($swap->requester->position ?? 'Karyawan') }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark">
+                                {{ $swap->requesterShift->date->format('d M') }}
+                                {{ $swap->requesterShift->start_time->format('H:i') }}-{{ $swap->requesterShift->end_time->format('H:i') }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="fw-semibold">{{ $swap->target->name }}</div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark">
+                                {{ $swap->targetShift->date->format('d M') }}
+                                {{ $swap->targetShift->start_time->format('H:i') }}-{{ $swap->targetShift->end_time->format('H:i') }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="text-muted small">{{ Str::limit($swap->reason, 30) }}</span>
+                        </td>
+                        <td>
+                            @switch($swap->status)
+                                @case('pending')
+                                    <span class="oti-badge oti-badge-pending">Pending</span>
+                                    @break
+                                @case('approved')
+                                    <span class="oti-badge oti-badge-hadir">Disetujui</span>
+                                    @break
+                                @case('rejected')
+                                    <span class="oti-badge oti-badge-alpha">Ditolak</span>
+                                    @break
+                            @endswitch
+                        </td>
+                        <td>
+                            @if($swap->status === 'pending' && Auth::user()->hasRole(['hrd', 'kepala_cabang']))
+                                <div class="d-flex gap-1">
+                                    <form action="{{ route('shift-swaps.approve', $swap) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="oti-btn-success btn btn-sm" title="Setujui">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                    </form>
+                                    <form action="{{ route('shift-swaps.reject', $swap) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="oti-btn-danger btn btn-sm" title="Tolak">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            @else
+                                <small class="text-muted">{{ $swap->created_at->diffForHumans() }}</small>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                            Belum ada permintaan tukar shift.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
+    <div class="p-3 border-top d-flex justify-content-center">
+        {{ $swaps->links() }}
+    </div>
+</div>
 </x-app-layout>
