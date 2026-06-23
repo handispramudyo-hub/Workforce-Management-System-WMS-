@@ -49,6 +49,7 @@
                     <div class="d-flex flex-column gap-1">
                         @forelse($dayShifts as $shift)
                             <div class="rounded-3 p-2 text-center" style="background:#ffebee;border-left:3px solid var(--oti-red);">
+                                <div class="mb-1">{!! $shift->shift_badge !!}</div>
                                 <div class="fw-semibold" style="font-size:0.8rem;font-family:'Inter',sans-serif;">
                                     {{ $shift->start_time->format('H:i') }}
                                 </div>

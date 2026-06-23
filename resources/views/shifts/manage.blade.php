@@ -84,17 +84,26 @@
                            max="{{ $endDate->format('Y-m-d') }}"
                            required style="border-radius:8px;font-family:'Inter',sans-serif;">
                 </div>
-                <div class="col-md-2">
-                    <label class="form-label fw-semibold small mb-1">Jam Mulai</label>
-                    <input type="time" name="start_time" class="form-control form-control-sm"
-                           required style="border-radius:8px;font-family:'Inter',sans-serif;">
-                </div>
-                <div class="col-md-2">
-                    <label class="form-label fw-semibold small mb-1">Jam Selesai</label>
-                    <input type="time" name="end_time" class="form-control form-control-sm"
-                           required style="border-radius:8px;font-family:'Inter',sans-serif;">
-                </div>
-                <div class="col-md-3 d-flex align-items-end">
+                 <div class="col-md-2">
+                     <label class="form-label fw-semibold small mb-1">Jam Mulai</label>
+                     <input type="time" name="start_time" class="form-control form-control-sm"
+                            required style="border-radius:8px;font-family:'Inter',sans-serif;">
+                 </div>
+                 <div class="col-md-2">
+                     <label class="form-label fw-semibold small mb-1">Jam Selesai</label>
+                     <input type="time" name="end_time" class="form-control form-control-sm"
+                            required style="border-radius:8px;font-family:'Inter',sans-serif;">
+                 </div>
+                 <div class="col-md-2">
+                     <label class="form-label fw-semibold small mb-1">Tipe Shift</label>
+                     <select name="shift_type" class="form-select form-select-sm" style="border-radius:8px;font-family:'Inter',sans-serif;">
+                         <option value="auto">Otomatis (dari jam)</option>
+                         <option value="pagi">Pagi</option>
+                         <option value="siang">Siang</option>
+                         <option value="regular">Regular</option>
+                     </select>
+                 </div>
+                 <div class="col-md-2 d-flex align-items-end">
                     <button type="submit" class="oti-btn oti-btn-primary w-100" style="padding:0.5rem 1rem;font-size:0.9rem;">
                         <i class="bi bi-plus-lg"></i>Tambah Shift
                     </button>
@@ -122,13 +131,14 @@
                 <div class="table-responsive">
                     <table class="oti-table">
                         <thead>
-                            <tr>
-                                <th>Karyawan</th>
-                                <th>Jam Mulai</th>
-                                <th>Jam Selesai</th>
-                                <th style="width:80px;">Aksi</th>
-                            </tr>
-                        </thead>
+                             <tr>
+                                 <th>Karyawan</th>
+                                 <th>Shift</th>
+                                 <th>Jam Mulai</th>
+                                 <th>Jam Selesai</th>
+                                 <th style="width:80px;">Aksi</th>
+                             </tr>
+                         </thead>
                         <tbody>
                             @foreach($dayShifts as $shift)
                                 <tr>
@@ -140,8 +150,9 @@
                                             <span class="fw-semibold">{{ $shift->user->name }}</span>
                                         </div>
                                     </td>
-                                    <td><span class="fw-semibold" style="font-family:'Inter',sans-serif;">{{ $shift->start_time->format('H:i') }}</span></td>
-                                    <td><span class="fw-semibold" style="font-family:'Inter',sans-serif;">{{ $shift->end_time->format('H:i') }}</span></td>
+                                    <td>{!! $shift->shift_badge !!}</td>
+                                     <td><span class="fw-semibold" style="font-family:'Inter',sans-serif;">{{ $shift->start_time->format('H:i') }}</span></td>
+                                     <td><span class="fw-semibold" style="font-family:'Inter',sans-serif;">{{ $shift->end_time->format('H:i') }}</span></td>
                                     <td>
                                         <form action="{{ route('shifts.destroy', $shift->id) }}" method="POST"
                                               onsubmit="return confirm('Hapus jadwal shift {{ $shift->user->name }} tanggal {{ \Carbon\Carbon::parse($date)->format('d M') }}?')">

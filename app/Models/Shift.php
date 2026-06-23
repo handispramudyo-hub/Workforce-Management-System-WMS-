@@ -50,6 +50,19 @@ class Shift extends Model
         return $now->between($start, $end);
     }
 
+    public function getShiftLabelAttribute()
+    {
+        return $this->shift_type === 'pagi' ? 'Pagi' : ($this->shift_type === 'siang' ? 'Siang' : 'Regular');
+    }
+
+    public function getShiftBadgeAttribute()
+    {
+        $colors = ['pagi' => '#FFF3E0', 'siang' => '#E3F2FD', 'regular' => '#F5F5F5'];
+        $texts = ['pagi' => '#E65100', 'siang' => '#1565C0', 'regular' => '#616161'];
+        $type = in_array($this->shift_type, ['pagi', 'siang']) ? $this->shift_type : 'regular';
+        return '<span class="badge" style="background:' . $colors[$type] . ';color:' . $texts[$type] . ';font-weight:500;">' . $this->shift_label . '</span>';
+    }
+
     public function scopeTodayAtBranch($query, $branchId)
     {
         return $query->where('date', today())

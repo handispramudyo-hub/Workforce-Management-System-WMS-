@@ -48,19 +48,29 @@
                             <small class="text-muted">{{ ucfirst($swap->requester->position ?? 'Karyawan') }}</small>
                         </td>
                         <td>
-                            <span class="badge bg-light text-dark">
-                                {{ $swap->requesterShift->date->format('d M') }}
-                                {{ $swap->requesterShift->start_time->format('H:i') }}-{{ $swap->requesterShift->end_time->format('H:i') }}
-                            </span>
+                            <div class="d-flex flex-column gap-1">
+                                <span class="fw-semibold" style="font-size:0.85rem;">
+                                    {!! $swap->requesterShift->shift_badge !!}
+                                </span>
+                                <span class="text-muted small">
+                                    {{ $swap->requesterShift->date->format('d M') }}
+                                    {{ $swap->requesterShift->start_time->format('H:i') }}-{{ $swap->requesterShift->end_time->format('H:i') }}
+                                </span>
+                            </div>
                         </td>
                         <td>
                             <div class="fw-semibold">{{ $swap->target->name }}</div>
                         </td>
                         <td>
-                            <span class="badge bg-light text-dark">
-                                {{ $swap->targetShift->date->format('d M') }}
-                                {{ $swap->targetShift->start_time->format('H:i') }}-{{ $swap->targetShift->end_time->format('H:i') }}
-                            </span>
+                            <div class="d-flex flex-column gap-1">
+                                <span class="fw-semibold" style="font-size:0.85rem;">
+                                    {!! $swap->targetShift->shift_badge !!}
+                                </span>
+                                <span class="text-muted small">
+                                    {{ $swap->targetShift->date->format('d M') }}
+                                    {{ $swap->targetShift->start_time->format('H:i') }}-{{ $swap->targetShift->end_time->format('H:i') }}
+                                </span>
+                            </div>
                         </td>
                         <td>
                             <span class="text-muted small">{{ Str::limit($swap->reason, 30) }}</span>

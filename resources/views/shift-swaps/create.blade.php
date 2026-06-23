@@ -44,7 +44,7 @@
                     <select name="requester_shift_id" class="form-select" required>
                         <option value="">-- Pilih Shift --</option>
                         @foreach($myShifts as $shift)
-                            <option value="{{ $shift->id }}">{{ $shift->date->format('d M Y') }} ({{ $shift->start_time->format('H:i') }}-{{ $shift->end_time->format('H:i') }})</option>
+                            <option value="{{ $shift->id }}" data-shift-type="{{ $shift->shift_type }}">{{ $shift->date->format('d M Y') }} ({{ $shift->start_time->format('H:i') }}-{{ $shift->end_time->format('H:i') }}) — {{ $shift->shift_label }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -111,8 +111,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 .then(function(r) { return r.json(); })
                 .then(function(data) {
                     targetShiftSelect.innerHTML = '<option value="">-- Pilih Shift Target --</option>';
+                    var labels = {pagi: 'Pagi', siang: 'Siang', regular: 'Regular'};
                     data.forEach(function(s) {
-                        targetShiftSelect.innerHTML += '<option value="' + s.id + '">' + s.date + ' (' + s.start_time + '-' + s.end_time + ')</option>';
+                        var label = labels[s.shift_type] || 'Regular';
+                        targetShiftSelect.innerHTML += '<option value="' + s.id + '" data-shift-type="' + s.shift_type + '">' + s.date + ' (' + s.start_time + '-' + s.end_time + ') — ' + label + '</option>';
                     });
                     targetShiftSelect.disabled = false;
                 })

@@ -84,7 +84,7 @@ Route::middleware('auth')->get('/api/employees/{employee}/shifts', function (App
         ->where('is_published', true)
         ->whereDoesntHave('attendance')
         ->orderBy('date')
-        ->get(['id', 'date', 'start_time', 'end_time']);
+        ->get(['id', 'date', 'start_time', 'end_time', 'shift_type']);
 })->name('api.employees.shifts');
 
 require __DIR__.'/auth.php';

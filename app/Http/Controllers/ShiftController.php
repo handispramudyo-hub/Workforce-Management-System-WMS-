@@ -90,12 +90,19 @@ class ShiftController extends Controller
 
         $user = User::findOrFail($validated['user_id']);
 
+        $shiftType = $request->input('shift_type', 'regular');
+        if ($shiftType === 'auto') {
+            $hour = (int) substr($validated['start_time'], 0, 2);
+            $shiftType = $hour < 12 ? 'pagi' : 'siang';
+        }
+
         Shift::create([
             'user_id' => $validated['user_id'],
             'branch_id' => $user->branch_id,
             'date' => $validated['date'],
             'start_time' => $validated['start_time'],
             'end_time' => $validated['end_time'],
+            'shift_type' => $shiftType,
             'is_published' => true,
         ]);
 
