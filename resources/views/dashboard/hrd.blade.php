@@ -280,7 +280,7 @@
                                         <td class="text-center">
                                             <div class="d-flex gap-1 justify-content-center">
                                                 <form action="{{ route('leaves.approve', $leave->id) }}" method="POST" class="d-inline">
-                                                    @csrf
+                                                    @csrf @method('PATCH')
                                                     <button class="btn btn-sm" style="background:#E8F5E9;color:#2E7D32;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;" onclick="return confirm('Setujui cuti {{ $leave->user->name }}?')">
                                                         <i class="bi bi-check-lg"></i>
                                                     </button>

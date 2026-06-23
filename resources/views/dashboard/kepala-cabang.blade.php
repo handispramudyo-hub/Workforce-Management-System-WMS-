@@ -159,13 +159,13 @@
                             </div>
                             <div class="d-flex gap-1 flex-shrink-0">
                                 <form action="{{ route('shift-swaps.approve', $swap) }}" method="POST" class="d-inline">
-                                    @csrf
+                                    @csrf @method('PATCH')
                                     <button class="btn btn-sm" style="background:#E8F5E9;color:#2E7D32;border:none;border-radius:6px;padding:4px 10px;" onclick="return confirm('Setujui tukar shift ini?')" title="Setujui">
                                         <i class="bi bi-check-lg"></i>
                                     </button>
                                 </form>
                                 <form action="{{ route('shift-swaps.reject', $swap) }}" method="POST" class="d-inline">
-                                    @csrf
+                                    @csrf @method('PATCH')
                                     <button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;border-radius:6px;padding:4px 10px;" onclick="return confirm('Tolak tukar shift ini?')" title="Tolak">
                                         <i class="bi bi-x-lg"></i>
                                     </button>

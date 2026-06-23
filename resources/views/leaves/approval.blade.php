@@ -72,7 +72,7 @@
                                 <td class="text-center">
                                     <div class="d-flex gap-1 justify-content-center">
                                         <form action="{{ route('leaves.approve', $leave->id) }}" method="POST" class="d-inline">
-                                            @csrf
+                                            @csrf @method('PATCH')
                                             <button class="oti-btn oti-btn-success d-flex align-items-center gap-1" style="padding:6px 14px; font-size:0.78rem;" onclick="return confirm('Setujui cuti {{ $leave->user->name }}?')">
                                                 <i class="bi bi-check-lg"></i> Setujui
                                             </button>
@@ -86,7 +86,7 @@
                                         <div class="modal-dialog modal-dialog-centered">
                                             <div class="modal-content" style="border:none; border-radius:12px;">
                                                 <form action="{{ route('leaves.reject', $leave->id) }}" method="POST">
-                                                    @csrf
+                                                    @csrf @method('PATCH')
                                                     <div class="modal-header" style="border-bottom:1px solid #f0f0f0;">
                                                         <h5 class="modal-title fw-bold" style="font-family:'Poppins',sans-serif;">
                                                             <i class="bi bi-x-circle text-danger me-2"></i>Tolak Cuti

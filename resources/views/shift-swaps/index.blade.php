@@ -82,13 +82,13 @@
                             @if($swap->status === 'pending' && Auth::user()->hasRole(['hrd', 'kepala_cabang']))
                                 <div class="d-flex gap-1">
                                     <form action="{{ route('shift-swaps.approve', $swap) }}" method="POST">
-                                        @csrf
+                                        @csrf @method('PATCH')
                                         <button type="submit" class="oti-btn-success btn btn-sm" title="Setujui">
                                             <i class="bi bi-check-lg"></i>
                                         </button>
                                     </form>
                                     <form action="{{ route('shift-swaps.reject', $swap) }}" method="POST">
-                                        @csrf
+                                        @csrf @method('PATCH')
                                         <button type="submit" class="oti-btn-danger btn btn-sm" title="Tolak">
                                             <i class="bi bi-x-lg"></i>
                                         </button>

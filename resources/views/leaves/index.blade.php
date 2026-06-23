@@ -96,8 +96,8 @@
                                 <td class="text-center">
                                     @if($leave->status === 'pending')
                                         <div class="d-flex gap-1 justify-content-center">
-                                            <form action="{{ route('leaves.approve', $leave->id) }}" method="POST" class="d-inline">
-                                                @csrf
+<form action="{{ route('leaves.approve', $leave->id) }}" method="POST" class="d-inline">
+                                                        @csrf @method('PATCH')
                                                 <button class="oti-btn oti-btn-success" style="padding:6px 14px; font-size:0.78rem;" onclick="return confirm('Setujui cuti ini?')">
                                                     <i class="bi bi-check-lg me-1"></i>Setujui
                                                 </button>
@@ -111,7 +111,7 @@
                                             <div class="modal-dialog modal-dialog-centered">
                                                 <div class="modal-content" style="border:none; border-radius:12px;">
                                                     <form action="{{ route('leaves.reject', $leave->id) }}" method="POST">
-                                                        @csrf
+                                                        @csrf @method('PATCH')
                                                         <div class="modal-header" style="border-bottom:1px solid #f0f0f0;">
                                                             <h5 class="modal-title fw-bold" style="font-family:'Poppins',sans-serif;">
                                                                 <i class="bi bi-x-circle text-danger me-2"></i>Tolak Cuti
