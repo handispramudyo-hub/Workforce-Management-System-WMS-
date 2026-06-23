@@ -7,11 +7,23 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <h4 class="fw-heading fw-bold mb-0"><i class="bi bi-arrow-left-right me-2" style="color:var(--oti-red);"></i>Tukar Shift</h4>
-    @if(Auth::user()->isKaryawan())
-        <a href="{{ route('shift-swaps.create') }}" class="oti-btn-primary btn">
-            <i class="bi bi-plus-circle me-1"></i>Ajukan Tukar Shift
-        </a>
-    @endif
+    <div class="d-flex gap-2 align-items-center">
+        @if(Auth::user()->isKaryawan())
+            <a href="{{ route('shift-swaps.create') }}" class="oti-btn-primary btn">
+                <i class="bi bi-plus-circle me-1"></i>Ajukan Tukar Shift
+            </a>
+        @endif
+        @if(isset($branches) && $branches->isNotEmpty())
+            <form method="GET" action="{{ route('shift-swaps.index') }}" class="d-inline">
+                <select name="branch_id" class="form-select form-select-sm" style="width:auto; border-radius:8px; min-width:170px;" onchange="this.form.submit()">
+                    <option value="">Semua Cabang</option>
+                    @foreach($branches as $b)
+                        <option value="{{ $b->id }}" {{ $branchId == $b->id ? 'selected' : '' }}>{{ $b->name }}</option>
+                    @endforeach
+                </select>
+            </form>
+        @endif
+    </div>
 </div>
 
 <div class="oti-card">

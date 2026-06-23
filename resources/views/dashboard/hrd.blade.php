@@ -224,4 +224,86 @@
             </div>
         </div>
     </div>
+
+    {{-- Pending Approvals --}}
+    @if($pendingLeaves > 0 || $pendingSwaps > 0)
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="oti-card">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                        <i class="bi bi-inboxes me-2" style="color: #FFC107;"></i>Persetujuan Pending
+                    </h5>
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('leaves.approval') }}" class="btn btn-sm oti-btn-outline">
+                            <i class="bi bi-calendar-x me-1"></i>Cuti ({{ $pendingLeaves }})
+                        </a>
+                        <a href="{{ route('shift-swaps.index') }}" class="btn btn-sm oti-btn-outline">
+                            <i class="bi bi-arrow-left-right me-1"></i>Shift Swap ({{ $pendingSwaps }})
+                        </a>
+                    </div>
+                </div>
+
+                @if($pendingLeavesList->isNotEmpty())
+                    <div class="table-responsive">
+                        <table class="oti-table">
+                            <thead>
+                                <tr>
+                                    <th>Karyawan</th>
+                                    <th>Cabang</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Durasi</th>
+                                    <th>Alasan</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($pendingLeavesList as $leave)
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar" style="width:34px;height:34px;border-radius:50%;background:var(--oti-red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.75rem;">
+                                                    {{ strtoupper(substr($leave->user->name, 0, 1)) }}
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold small">{{ $leave->user->name }}</div>
+                                                    <div class="small text-muted">{{ $leave->created_at->diffForHumans() }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="small">{{ $leave->branch?->name ?? '-' }}</span></td>
+                                        <td class="small">{{ $leave->start_date->format('d/m') }}-{{ $leave->end_date->format('d/m') }}</td>
+                                        <td><span class="small">{{ ucfirst(str_replace('_', ' ', $leave->type)) }}</span></td>
+                                        <td><span class="fw-semibold small">{{ $leave->total_days }} hari</span></td>
+                                        <td><span class="small text-muted" style="max-width:120px;display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $leave->reason ?? '-' }}</span></td>
+                                        <td class="text-center">
+                                            <div class="d-flex gap-1 justify-content-center">
+                                                <form action="{{ route('leaves.approve', $leave->id) }}" method="POST" class="d-inline">
+                                                    @csrf
+                                                    <button class="btn btn-sm" style="background:#E8F5E9;color:#2E7D32;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;" onclick="return confirm('Setujui cuti {{ $leave->user->name }}?')">
+                                                        <i class="bi bi-check-lg"></i>
+                                                    </button>
+                                                </form>
+                                                <button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;" data-bs-toggle="modal" data-bs-target="#rejectModal{{ $leave->id }}">
+                                                    <i class="bi bi-x-lg"></i>
+                                                </button>
+                                            </div>
+                                            @include('leaves._reject_modal', ['leave' => $leave])
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @else
+                    <div class="text-center py-4">
+                        <i class="bi bi-check-all fs-2 text-muted"></i>
+                        <p class="small text-muted mb-0 mt-2">Semua pengajuan sudah diproses.</p>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+    @endif
 </x-app-layout>

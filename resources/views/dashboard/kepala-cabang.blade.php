@@ -91,6 +91,95 @@
         </div>
     </div>
 
+    {{-- Quick Pending Approvals --}}
+    @if($pendingLeavesList->isNotEmpty() || $pendingSwapsList->isNotEmpty())
+    <div class="row g-4 mb-4">
+        @if($pendingLeavesList->isNotEmpty())
+        <div class="col-lg-6">
+            <div class="oti-card border-0 rounded-4 shadow-sm">
+                <div class="d-flex align-items-center justify-content-between p-4 pb-2">
+                    <h5 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                        <i class="bi bi-calendar-check me-2" style="color: #FFC107;"></i>Cuti Pending
+                    </h5>
+                    <a href="{{ route('leaves.approval') }}" class="small" style="color:var(--oti-red);">Lihat Semua</a>
+                </div>
+                <div class="p-4 pt-2">
+                    @foreach($pendingLeavesList as $leave)
+                        <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-light">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="avatar" style="width:32px;height:32px;border-radius:50%;background:var(--oti-red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.7rem;flex-shrink:0;">
+                                    {{ strtoupper(substr($leave->user->name, 0, 1)) }}
+                                </div>
+                                <div>
+                                    <div class="small fw-semibold">{{ $leave->user->name }}</div>
+                                    <div class="small text-muted">{{ $leave->start_date->format('d M') }} - {{ $leave->end_date->format('d M') }} ({{ $leave->total_days }} hr) · {{ ucfirst(str_replace('_', ' ', $leave->type)) }}</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1 flex-shrink-0">
+                                <form action="{{ route('leaves.approve', $leave->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button class="btn btn-sm" style="background:#E8F5E9;color:#2E7D32;border:none;border-radius:6px;padding:4px 10px;" onclick="return confirm('Setujui cuti {{ $leave->user->name }}?')" title="Setujui">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </form>
+                                <button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;border-radius:6px;padding:4px 10px;" data-bs-toggle="modal" data-bs-target="#rejectModal{{ $leave->id }}" title="Tolak">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                        @include('leaves._reject_modal', ['leave' => $leave])
+                    @endforeach
+                </div>
+            </div>
+        </div>
+        @endif
+        @if($pendingSwapsList->isNotEmpty())
+        <div class="col-lg-6">
+            <div class="oti-card border-0 rounded-4 shadow-sm">
+                <div class="d-flex align-items-center justify-content-between p-4 pb-2">
+                    <h5 class="fw-bold mb-0" style="font-family: 'Poppins', sans-serif; color: #212121;">
+                        <i class="bi bi-arrow-left-right me-2" style="color: #2196F3;"></i>Tukar Shift Pending
+                    </h5>
+                    <a href="{{ route('shift-swaps.index') }}" class="small" style="color:var(--oti-red);">Lihat Semua</a>
+                </div>
+                <div class="p-4 pt-2">
+                    @foreach($pendingSwapsList as $swap)
+                        <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-light">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="avatar" style="width:32px;height:32px;border-radius:50%;background:#2196F3;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.7rem;flex-shrink:0;">
+                                    {{ strtoupper(substr($swap->requester->name, 0, 1)) }}
+                                </div>
+                                <div>
+                                    <div class="small fw-semibold">{{ $swap->requester->name }} ↔ {{ $swap->target->name }}</div>
+                                    <div class="small text-muted">
+                                        {{ $swap->requesterShift->date->format('d M') }} {{ substr($swap->requesterShift->start_time, 0, 5) }} &rarr;
+                                        {{ $swap->targetShift->date->format('d M') }} {{ substr($swap->targetShift->start_time, 0, 5) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1 flex-shrink-0">
+                                <form action="{{ route('shift-swaps.approve', $swap) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button class="btn btn-sm" style="background:#E8F5E9;color:#2E7D32;border:none;border-radius:6px;padding:4px 10px;" onclick="return confirm('Setujui tukar shift ini?')" title="Setujui">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </form>
+                                <form action="{{ route('shift-swaps.reject', $swap) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;border-radius:6px;padding:4px 10px;" onclick="return confirm('Tolak tukar shift ini?')" title="Tolak">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+        @endif
+    </div>
+    @endif
+
     {{-- Main Row --}}
     <div class="row g-4">
         {{-- Kehadiran Real Time --}}

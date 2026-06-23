@@ -37,6 +37,11 @@
             </a>
             <a href="{{ route('leaves.index') }}" class="nav-item {{ request()->routeIs('leaves.*') && !request()->routeIs('leaves.approval') ? 'active' : '' }}">
                 <i class="bi bi-file-earmark-text"></i> Cuti
+                @auth
+                    @if(Auth::user()->isKaryawan() && \App\Models\Leave::pending()->where('user_id', Auth::id())->count() > 0)
+                        <span class="badge rounded-pill ms-auto" style="background:var(--oti-yellow);color:var(--oti-dark);font-size:0.6rem;">{{ \App\Models\Leave::pending()->where('user_id', Auth::id())->count() }}</span>
+                    @endif
+                @endauth
             </a>
             <a href="{{ route('shift-swaps.index') }}" class="nav-item {{ request()->routeIs('shift-swaps.*') ? 'active' : '' }}">
                 <i class="bi bi-arrow-left-right"></i> Tukar Shift
@@ -44,8 +49,20 @@
 
             @role('hrd', 'kepala_cabang')
             <div class="nav-section">Manajemen</div>
+            @php
+                $pendingLeaveCount = \App\Models\Leave::pending()
+                    ->when(Auth::user()->isKepalaCabang(), fn($q) => $q->ofBranch(Auth::user()->branch_id))
+                    ->count();
+                $pendingSwapCount = \App\Models\ShiftSwap::pending()
+                    ->when(Auth::user()->isKepalaCabang(), fn($q) => $q->whereHas('requester', fn($q2) => $q2->where('branch_id', Auth::user()->branch_id)))
+                    ->count();
+                $totalPending = $pendingLeaveCount + $pendingSwapCount;
+            @endphp
             <a href="{{ route('leaves.approval') }}" class="nav-item {{ request()->routeIs('leaves.approval') ? 'active' : '' }}">
                 <i class="bi bi-clock-history"></i> Persetujuan
+                @if($totalPending > 0)
+                    <span class="badge rounded-pill ms-auto" style="background:var(--oti-red);font-size:0.6rem;">{{ $totalPending }}</span>
+                @endif
             </a>
             <a href="{{ route('payroll.index') }}" class="nav-item {{ request()->routeIs('payroll.*') ? 'active' : '' }}">
                 <i class="bi bi-cash-stack"></i> Payroll

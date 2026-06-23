@@ -52,12 +52,13 @@ class DashboardController extends Controller
 
         $pendingLeaves = Leave::pending()->count();
         $pendingSwaps = ShiftSwap::pending()->count();
+        $pendingLeavesList = Leave::pending()->with(['user', 'branch', 'approver'])->orderByDesc('created_at')->take(10)->get();
 
         $todaySession = AttendanceSession::where('date', $today)->first();
 
         return view('dashboard.hrd', compact(
             'totalKaryawan', 'totalCabang', 'hadirHariIni', 'terlambatHariIni',
-            'branchStats', 'pendingLeaves', 'pendingSwaps', 'today', 'todaySession'
+            'branchStats', 'pendingLeaves', 'pendingSwaps', 'today', 'todaySession', 'pendingLeavesList'
         ));
     }
 
@@ -78,6 +79,9 @@ class DashboardController extends Controller
 
         $pendingLeaves = Leave::pending()->ofBranch($branch->id)->count();
         $pendingSwaps = ShiftSwap::pending()->whereHas('requester', fn($q) => $q->where('branch_id', $branch->id))->count();
+        $pendingLeavesList = Leave::pending()->ofBranch($branch->id)->with(['user', 'branch'])->orderByDesc('created_at')->get();
+        $pendingSwapsList = ShiftSwap::pending()->whereHas('requester', fn($q) => $q->where('branch_id', $branch->id))
+            ->with(['requester', 'target', 'requesterShift', 'targetShift'])->orderByDesc('created_at')->get();
 
         $monthlyLate = Attendance::whereMonth('created_at', $today->month)
             ->whereYear('created_at', $today->year)
@@ -88,7 +92,7 @@ class DashboardController extends Controller
         return view('dashboard.kepala-cabang', compact(
             'branch', 'totalKaryawan', 'scheduledToday', 'checkedInToday',
             'lateToday', 'notCheckedIn', 'absentEmployees', 'pendingLeaves',
-            'pendingSwaps', 'monthlyLate', 'today'
+            'pendingSwaps', 'pendingLeavesList', 'pendingSwapsList', 'monthlyLate', 'today'
         ));
     }
 

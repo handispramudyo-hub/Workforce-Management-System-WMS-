@@ -91,7 +91,11 @@ class LeaveController extends Controller
         $leave = Leave::findOrFail($id);
         $user = Auth::user();
 
-        if ($user->isKaryawan() || $leave->branch_id !== $user->branch_id) {
+        if ($user->isKaryawan()) {
+            abort(403);
+        }
+
+        if ($user->isKepalaCabang() && $leave->branch_id !== $user->branch_id) {
             abort(403);
         }
 
@@ -126,7 +130,11 @@ class LeaveController extends Controller
         $leave = Leave::findOrFail($id);
         $user = Auth::user();
 
-        if ($user->isKaryawan() || $leave->branch_id !== $user->branch_id) {
+        if ($user->isKaryawan()) {
+            abort(403);
+        }
+
+        if ($user->isKepalaCabang() && $leave->branch_id !== $user->branch_id) {
             abort(403);
         }
 

@@ -20,14 +20,20 @@ class ShiftSwapController extends Controller
                 ->with(['requester', 'target', 'requesterShift', 'targetShift'])
                 ->orderByDesc('created_at')
                 ->paginate(10);
-        } else {
-            $swaps = ShiftSwap::when(!$user->isHrd(), fn($q) => $q->whereHas('requester', fn($q2) => $q2->where('branch_id', $user->branch_id)))
-                ->with(['requester', 'target'])
-                ->orderByDesc('created_at')
-                ->paginate(15);
+            return view('shift-swaps.index', compact('swaps'));
         }
 
-        return view('shift-swaps.index', compact('swaps'));
+        $branchId = request('branch_id', $user->branch_id);
+
+        $swaps = ShiftSwap::when($user->isKepalaCabang(), fn($q) => $q->whereHas('requester', fn($q2) => $q2->where('branch_id', $branchId)))
+            ->when($user->isHrd() && $branchId, fn($q) => $q->whereHas('requester', fn($q2) => $q2->where('branch_id', $branchId)))
+            ->with(['requester', 'target', 'requesterShift', 'targetShift'])
+            ->orderByDesc('created_at')
+            ->paginate(15);
+
+        $branches = $user->isHrd() ? \App\Models\Branch::where('is_active', true)->orderBy('name')->get() : collect();
+
+        return view('shift-swaps.index', compact('swaps', 'branches', 'branchId'));
     }
 
     public function create()
@@ -98,6 +104,10 @@ class ShiftSwapController extends Controller
             abort(403);
         }
 
+        if ($user->isKepalaCabang() && $swap->requester->branch_id !== $user->branch_id) {
+            abort(403);
+        }
+
         $requesterShift = $swap->requesterShift;
         $targetShift = $swap->targetShift;
 
@@ -120,6 +130,10 @@ class ShiftSwapController extends Controller
         $user = Auth::user();
 
         if ($user->isKaryawan()) {
+            abort(403);
+        }
+
+        if ($user->isKepalaCabang() && $swap->requester->branch_id !== $user->branch_id) {
             abort(403);
         }
 
