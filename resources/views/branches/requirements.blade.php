@@ -15,7 +15,7 @@
 
     <div class="oti-card">
         <div class="card-body">
-            <form action="{{ route('branches.requirements.update', $branch) }}" method="POST">
+            <form action="{{ route('branches.update-requirements', $branch) }}" method="POST">
                 @csrf @method('PUT')
                 <div class="table-responsive">
                     <table class="oti-table">

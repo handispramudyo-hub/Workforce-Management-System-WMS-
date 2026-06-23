@@ -204,11 +204,11 @@
 
                     {{-- Action Buttons --}}
                     <div class="mt-auto d-grid gap-2">
-                        <a href="{{ route('attendance.leaves') }}" class="oti-btn-outline btn w-100 rounded-pill py-2 fw-semibold"
+                        <a href="{{ route('leaves.approval') }}" class="oti-btn-outline btn w-100 rounded-pill py-2 fw-semibold"
                            style="border: 2px solid #E53935; color: #E53935; font-family: 'Inter', sans-serif; transition: all 0.2s;">
                             <i class="bi bi-file-earmark-text me-2"></i>Lihat Pengajuan Cuti
                         </a>
-                        <a href="{{ route('attendance.swaps') }}" class="oti-btn-outline btn w-100 rounded-pill py-2 fw-semibold"
+                        <a href="{{ route('shift-swaps.index') }}" class="oti-btn-outline btn w-100 rounded-pill py-2 fw-semibold"
                            style="border: 2px solid #FFC107; color: #FFC107; font-family: 'Inter', sans-serif; transition: all 0.2s;">
                             <i class="bi bi-arrow-left-right me-2"></i>Lihat Tukar Shift
                         </a>

@@ -16,12 +16,12 @@
     </div>
     <div class="d-flex gap-2 flex-wrap">
         <div class="btn-group" role="group">
-            <a href="{{ route('shifts.manage', ['week' => 'this', 'branch_id' => $branchId ?? '']) }}"
+            <a href="{{ route('shifts.index', ['week' => 'this', 'branch_id' => $branchId ?? '']) }}"
                class="oti-btn {{ $week === 'this' ? 'oti-btn-primary' : 'oti-btn-outline' }}"
                style="padding:0.5rem 1rem;font-size:0.85rem;">
                 <i class="bi bi-chevron-left me-1"></i>Minggu Ini
             </a>
-            <a href="{{ route('shifts.manage', ['week' => 'next', 'branch_id' => $branchId ?? '']) }}"
+            <a href="{{ route('shifts.index', ['week' => 'next', 'branch_id' => $branchId ?? '']) }}"
                class="oti-btn {{ $week === 'next' ? 'oti-btn-primary' : 'oti-btn-outline' }}"
                style="padding:0.5rem 1rem;font-size:0.85rem;">
                 Minggu Depan<i class="bi bi-chevron-right ms-1"></i>
@@ -29,7 +29,7 @@
         </div>
         @if(isset($branches) && $branches->count() > 0)
             <select class="oti-btn oti-btn-outline" style="padding:0.5rem 1rem;font-size:0.85rem;border-radius:8px;font-family:'Inter',sans-serif;cursor:pointer;"
-                    onchange="window.location.href='{{ route('shifts.manage') }}?branch_id='+this.value+'&week={{ $week }}'">
+                    onchange="window.location.href='{{ route('shifts.index') }}?branch_id='+this.value+'&week={{ $week }}'">
                 @foreach($branches as $b)
                     <option value="{{ $b->id }}" {{ $branchId == $b->id ? 'selected' : '' }}>{{ $b->name }}</option>
                 @endforeach
