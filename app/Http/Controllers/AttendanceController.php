@@ -34,7 +34,11 @@ class AttendanceController extends Controller
             $alpha = Attendance::where('user_id', $user->id)->whereMonth('created_at', $month)->whereYear('created_at', $year)->where('status', 'alpha')->count();
             $totalLateMinutes = Attendance::where('user_id', $user->id)->whereMonth('created_at', $month)->whereYear('created_at', $year)->sum('late_minutes');
 
-            return view('attendance.karyawan', compact('attendances', 'month', 'year', 'hadir', 'terlambat', 'alpha', 'totalLateMinutes'));
+            $todaySession = AttendanceSession::where('date', $today)
+                ->where(fn($q) => $q->where('branch_id', $user->branch_id)->orWhereNull('branch_id'))
+                ->first();
+
+            return view('attendance.karyawan', compact('attendances', 'month', 'year', 'hadir', 'terlambat', 'alpha', 'totalLateMinutes', 'todaySession', 'today'));
         }
 
         $branchId = $request->get('branch_id', $user->branch_id);
@@ -50,7 +54,7 @@ class AttendanceController extends Controller
 
         $attendances = Attendance::where('branch_id', $branchId)
             ->whereDate('created_at', $date)
-            ->with(['user', 'shift'])
+            ->with(['user', 'shift', 'branch'])
             ->orderByDesc('check_in')
             ->get();
 
@@ -58,9 +62,20 @@ class AttendanceController extends Controller
         $checkedInCount = $attendances->whereNotNull('check_in')->count();
         $lateCount = $attendances->where('status', 'terlambat')->count();
 
+        $todaySession = AttendanceSession::where('date', $date)
+            ->where(fn($q) => $q->where('branch_id', $branchId)->orWhereNull('branch_id'))
+            ->first();
+
+        if ($user->isHrd()) {
+            return view('attendance.hrd', compact(
+                'attendances', 'branches', 'branchId', 'date',
+                'scheduledCount', 'checkedInCount', 'lateCount', 'todaySession', 'today'
+            ));
+        }
+
         return view('attendance.rekap', compact(
             'attendances', 'branches', 'branchId', 'date',
-            'scheduledCount', 'checkedInCount', 'lateCount'
+            'scheduledCount', 'checkedInCount', 'lateCount', 'todaySession', 'today'
         ));
     }
 

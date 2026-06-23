@@ -80,9 +80,6 @@
             <a href="{{ route('holidays.index') }}" class="nav-item {{ request()->routeIs('holidays.*') ? 'active' : '' }}">
                 <i class="bi bi-calendar-heart"></i> Hari Libur
             </a>
-            <a href="{{ route('attendance-sessions.index') }}" class="nav-item {{ request()->routeIs('attendance-sessions.*') ? 'active' : '' }}">
-                <i class="bi bi-clock-history"></i> Sesi Absensi
-            </a>
             @endrole
         </aside>
 
