@@ -72,6 +72,11 @@ class User extends Authenticatable
         return $this->role === 'karyawan';
     }
 
+    public function hasRole(string|array $roles): bool
+    {
+        return in_array($this->role, (array) $roles);
+    }
+
     public function today_shift()
     {
         return $this->hasOne(Shift::class)
